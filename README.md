@@ -65,3 +65,34 @@ This project demonstrates foundational skills in security monitoring, log analys
 - Create additional detection rules.
 - Map detections to MITRE ATT&CK techniques.
 - Integrate a SIEM such as Wazuh in a future lab.
+
+## Quick start
+
+```bash
+python log_analyser.py
+```
+
+## Sample output
+
+```text
+=== SOC LOG ANALYSIS ===
+
+Failed login attempts by IP:
+  198.51.100.23: 5
+
+Potentially suspicious IP addresses:
+  ALERT: 198.51.100.23 generated 5 failed login attempts
+
+Successful logins following suspicious activity:
+  REVIEW: alex logged in successfully from 198.51.100.23 at ...
+```
+
+## MITRE ATT&CK mapping
+
+| Detection | Technique |
+|---|---|
+| Repeated failed logins from one IP | T1110 Brute Force |
+| Success after repeated failures | T1078 Valid Accounts |
+| Off-hours access review | T1078 Valid Accounts (anomalous use) |
+
+See `docs/attack-mapping.md` for analyst next steps per detection.
