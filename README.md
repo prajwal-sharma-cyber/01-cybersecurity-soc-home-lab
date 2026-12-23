@@ -9,6 +9,7 @@ A beginner-friendly Security Operations Centre (SOC) simulation focused on authe
 - Analyse authentication and security-event logs.
 - Identify suspicious login behaviour.
 - Detect repeated failed authentication attempts.
+- Detect password spraying (few failures against many accounts from one IP).
 - Investigate unusual access patterns.
 - Produce a simple incident report.
 - Demonstrate a basic SOC investigation workflow.
@@ -53,6 +54,7 @@ The Python script flags:
 - Multiple failed logins from the same IP.
 - Successful login following repeated failures.
 - Access outside normal business hours.
+- Password spraying: `password_spray.py` flags one IP failing against 8+ distinct usernames with only a few attempts each, so no account trips a lockout (see [`docs/password-spray.md`](docs/password-spray.md)).
 
 ## Learning Outcomes
 
@@ -70,6 +72,8 @@ This project demonstrates foundational skills in security monitoring, log analys
 
 ```bash
 python log_analyser.py
+python password_spray.py sample_password_spray_logs.csv
+python -m pytest test_password_spray.py -q
 ```
 
 ## Sample output
@@ -92,7 +96,8 @@ Successful logins following suspicious activity:
 | Detection | Technique |
 |---|---|
 | Repeated failed logins from one IP | T1110 Brute Force |
+| Password spraying (many users, few attempts each) | T1110.003 Password Spraying |
 | Success after repeated failures | T1078 Valid Accounts |
 | Off-hours access review | T1078 Valid Accounts (anomalous use) |
 
-See `docs/attack-mapping.md` for analyst next steps per detection.
+See `docs/attack-mapping.md` for analyst next steps per detection, and `docs/password-spray.md` for the spraying rule and response steps.
