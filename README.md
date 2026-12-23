@@ -1,80 +1,37 @@
-# Cybersecurity SOC Home Lab
+# Cybersecurity SOC Home Lab — Flagship Project
 
-A beginner-friendly Security Operations Centre (SOC) simulation focused on authentication-log analysis, suspicious activity detection, investigation and incident documentation.
+![python](https://img.shields.io/badge/python-3.10%2B-blue) ![data](https://img.shields.io/badge/data-synthetic%20only-green) ![focus](https://img.shields.io/badge/focus-SOC%20triage-orange)
 
-> **Important:** This project uses synthetic sample logs created for learning. No real user credentials, systems or personal data are included.
+**A small, working Security Operations Centre (SOC) in a repository.** Synthetic authentication logs go in; detections, a triaged incident, and an analyst write-up come out — the same loop a tier-1 SOC analyst runs on a real queue, built so every step can be read, run and tested.
 
-## Objectives
+> Synthetic data only (RFC 5737 documentation IPs). No real credentials, systems or personal data.
 
-- Analyse authentication and security-event logs.
-- Identify suspicious login behaviour.
-- Detect repeated failed authentication attempts.
-- Detect password spraying (few failures against many accounts from one IP).
-- Investigate unusual access patterns.
-- Produce a simple incident report.
-- Demonstrate a basic SOC investigation workflow.
+## Architecture
 
-## Security Workflow
-
-1. Collect logs
-2. Normalise and inspect events
-3. Identify suspicious indicators
-4. Investigate related events
-5. Assess severity
-6. Document findings
-7. Recommend containment and prevention controls
-
-## Technologies
-
-- Python
-- CSV
-- Log analysis
-- Incident response concepts
-- Security monitoring concepts
-
-## Project Structure
-
-```text
-01-cybersecurity-soc-home-lab/
-├── README.md
-├── data/
-│   └── sample_authentication_logs.csv
-├── scripts/
-│   └── log_analyser.py
-├── reports/
-│   └── incident-report.md
-└── docs/
-    └── investigation-workflow.md
+```mermaid
+flowchart LR
+    A[Synthetic auth logs<br/>CSV] --> B[Normalise events<br/>user · IP · time · result]
+    B --> C{Detections}
+    C --> D[Brute force<br/>T1110.001]
+    C --> E[Password spraying<br/>T1110.003]
+    C --> F[Success after failures<br/>T1078]
+    C --> G[Off-hours access<br/>T1078]
+    D & E & F & G --> H[Severity + triage<br/>what / so what / now what]
+    H --> I[Incident report<br/>docs/incident-walkthrough.md]
+    H --> J[Containment + prevention<br/>recommendations]
 ```
 
-## Example Detection Logic
-
-The Python script flags:
-
-- Multiple failed logins from the same IP.
-- Successful login following repeated failures.
-- Access outside normal business hours.
-- Password spraying: `password_spray.py` flags one IP failing against 8+ distinct usernames with only a few attempts each, so no account trips a lockout (see [`docs/password-spray.md`](docs/password-spray.md)).
-
-## Learning Outcomes
-
-This project demonstrates foundational skills in security monitoring, log analysis, Python automation, incident investigation and security documentation.
-
-## Future Improvements
-
-- Add a dashboard.
-- Add more log sources.
-- Create additional detection rules.
-- Map detections to MITRE ATT&CK techniques.
-- Integrate a SIEM such as Wazuh in a future lab.
-
-## Quick start
+## Start here (2 minutes)
 
 ```bash
+git clone https://github.com/prajwal-sharma-cyber/01-cybersecurity-soc-home-lab.git
+cd 01-cybersecurity-soc-home-lab
 python log_analyser.py
 python password_spray.py sample_password_spray_logs.csv
 python -m pytest test_password_spray.py -q
 ```
+
+Then read the end-to-end story: **[docs/incident-walkthrough.md](docs/incident-walkthrough.md)** — one alert followed from raw log line to containment decision.
 
 ## Sample output
 
@@ -91,13 +48,34 @@ Successful logins following suspicious activity:
   REVIEW: alex logged in successfully from 198.51.100.23 at ...
 ```
 
-## MITRE ATT&CK mapping
+## Detections → MITRE ATT&CK
 
-| Detection | Technique |
-|---|---|
-| Repeated failed logins from one IP | T1110 Brute Force |
-| Password spraying (many users, few attempts each) | T1110.003 Password Spraying |
-| Success after repeated failures | T1078 Valid Accounts |
-| Off-hours access review | T1078 Valid Accounts (anomalous use) |
+| Detection | Logic | Technique | Tactic | First analyst action |
+|---|---|---|---|---|
+| Repeated failed logins, one IP | ≥5 failures / source | T1110.001 Password Guessing | Credential Access | Check target accounts, block/rate-limit source |
+| Password spraying | 1 IP, 8+ users, few tries each | T1110.003 Password Spraying | Credential Access | Force reset exposed accounts, check for any success |
+| Success after repeated failures | success follows failure burst | T1078 Valid Accounts | Persistence / Defense Evasion | Treat as possible compromise until user confirms |
+| Off-hours access | success outside business hours | T1078 Valid Accounts | Persistence | Verify with user/manager, review session activity |
 
-See `docs/attack-mapping.md` for analyst next steps per detection, and `docs/password-spray.md` for the spraying rule and response steps.
+Full mapping with next steps: [docs/attack-mapping.md](docs/attack-mapping.md) · Spraying rule: [docs/password-spray.md](docs/password-spray.md)
+
+## How I triage (the workflow this lab practises)
+
+1. **Collect & normalise** — user, source IP, timestamp, result.
+2. **Detect** — thresholds + correlation (a success *after* failures matters more than either alone).
+3. **Triage** — what happened, so what (blast radius), now what (next action + SLA).
+4. **Contain** — disable/reset, block source, revoke sessions — in that order, evidence first.
+5. **Document** — timeline, indicators, decision, prevention. If it isn't written, it didn't happen.
+
+## What this demonstrates
+
+Log analysis · detection logic · MITRE ATT&CK mapping · incident triage & documentation · Python automation with tests · honest severity reasoning.
+
+## Roadmap
+- [x] Brute-force, spraying, success-after-failure, off-hours detections
+- [x] ATT&CK mapping + incident walkthrough
+- [ ] Wazuh SIEM integration with the same rules
+- [ ] Windows Security event (4624/4625) input
+
+## Author
+Prajwal Sharma — Master of Computing (Cyber Security), Southern Cross University (Dec 2026) · Melbourne · [LinkedIn](https://www.linkedin.com/in/prajwal-sharma-503435175)
