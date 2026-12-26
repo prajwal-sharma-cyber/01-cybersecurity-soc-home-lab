@@ -6,6 +6,25 @@
 
 > Synthetic data only (RFC 5737 documentation IPs). No real credentials, systems or personal data.
 
+## How to access this project
+
+**Who it's for:** Aspiring SOC analysts, IT support staff moving into security, and hiring managers reviewing hands-on triage skills.
+
+**You need:** Python 3.10+; synthetic sample logs included (pytest only for tests).
+
+1. Open the repository on GitHub and read this README top to bottom — the sample output below shows what you should see.
+2. Clone it and run the included synthetic sample (no real data needed):
+
+```bash
+git clone https://github.com/prajwal-sharma-cyber/01-cybersecurity-soc-home-lab.git
+cd 01-cybersecurity-soc-home-lab
+python log_analyser.py
+python password_spray.py sample_password_spray_logs.csv
+python brute_force.py sample_brute_force_logs.csv
+```
+
+3. Compare your terminal output with **Sample output** below, then explore the linked `docs/` guides and run the tests (`python -m pytest -q` where tests are included).
+
 ## Architecture
 
 ```mermaid
