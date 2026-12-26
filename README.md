@@ -79,3 +79,16 @@ Log analysis · detection logic · MITRE ATT&CK mapping · incident triage & doc
 
 ## Author
 Prajwal Sharma — Master of Computing (Cyber Security), Southern Cross University (Dec 2026) · Melbourne · [LinkedIn](https://www.linkedin.com/in/prajwal-sharma-503435175)
+
+## Brute-force detector
+
+`brute_force.py` flags 10+ failed logons for one account inside 10 minutes
+(ATT&CK T1110.001), escalating to CRITICAL when a success follows the burst.
+It complements the password-spraying detector: spray = one password, many
+accounts; brute force = many passwords, one account. Playbook:
+[`docs/brute-force-playbook.md`](docs/brute-force-playbook.md).
+
+```bash
+python brute_force.py sample_brute_force_logs.csv
+python -m pytest test_brute_force.py
+```
