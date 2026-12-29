@@ -111,3 +111,14 @@ accounts; brute force = many passwords, one account. Playbook:
 python brute_force.py sample_brute_force_logs.csv
 python -m pytest test_brute_force.py
 ```
+
+## Privileged group addition detector
+
+`new_admin_alert.py` flags accounts added to Domain Admins and other
+privileged groups (ATT&CK T1098), escalating off-hours changes to HIGH.
+Playbook: [`docs/new-admin-playbook.md`](docs/new-admin-playbook.md).
+
+```bash
+python new_admin_alert.py sample_group_changes.csv
+python -m pytest test_new_admin_alert.py
+```
