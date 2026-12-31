@@ -1,0 +1,4 @@
+host,user,command
+WS-14,alice,"schtasks /create /tn UpdateCheck /tr C:\Users\alice\AppData\Local\Temp\upd.exe /sc hourly"
+WS-14,system,"schtasks /create /tn BackupJob /tr C:\Program Files\Backup\backup.exe /sc daily"
+WS-22,bob,"Event ID 4698 task created: powershell -w hidden -enc aQBmACAAKABpAGUAeAAgACgA"

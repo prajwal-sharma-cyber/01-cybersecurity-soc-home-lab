@@ -122,3 +122,17 @@ Playbook: [`docs/new-admin-playbook.md`](docs/new-admin-playbook.md).
 python new_admin_alert.py sample_group_changes.csv
 python -m pytest test_new_admin_alert.py
 ```
+
+## Scheduled-task persistence detector
+
+`scheduled_task_detector.py` flags scheduled-task creation (`schtasks
+/create`, event 4698) that runs from Temp/AppData, uses encoded/hidden
+PowerShell or a download cradle (ATT&CK T1053.005); clean tasks are listed
+as LOW review items. Playbook:
+[`docs/scheduled-task-playbook.md`](docs/scheduled-task-playbook.md).
+
+```bash
+python scheduled_task_detector.py sample_scheduled_tasks.csv
+python -m pytest test_scheduled_task_detector.py
+```
+Sample output: `HIGH user-writable-path (MITRE T1053.005): WS-14,alice,"schtasks /create /tn UpdateCheck ..."`
