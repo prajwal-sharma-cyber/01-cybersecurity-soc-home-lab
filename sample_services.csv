@@ -1,0 +1,4 @@
+host,user,service,image_path
+WS-14,alice,UpdSvc,C:\Users\alice\AppData\Local\Temp\upd.exe
+WS-14,SYSTEM,VendorAgent,C:\Program Files\Vendor\agent.exe
+SRV-02,bob,HelperSvc,"rundll32 C:\ProgramData\helper.dll,Start"
